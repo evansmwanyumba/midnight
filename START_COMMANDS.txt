@@ -1,0 +1,40 @@
+MIDNIGHT - START COMMANDS
+
+Run each command in a separate terminal.
+
+1. Start PostgreSQL
+   /usr/lib/postgresql/18/bin/pg_ctl -D /home/evans/.copilot/session-state/5121c2ef-fc08-4ede-b306-757c6de054a0/files/postgres -o '-p 55432 -k /tmp' -l /home/evans/.copilot/session-state/5121c2ef-fc08-4ede-b306-757c6de054a0/files/postgres.log start
+
+2. Start backend
+   cd /home/evans/Projects/midnight/backend
+   npm run dev
+
+3. Start frontend development server
+   cd /home/evans/Projects/midnight/frontend
+   npm run dev -- --host 0.0.0.0
+
+4. Or start optimized frontend production preview
+   cd /home/evans/Projects/midnight/frontend
+   npm run build
+   npm run preview -- --host 0.0.0.0
+
+URLs
+   Countdown:      http://localhost:5173
+   Production UI:  http://localhost:4173
+   Admin:          http://localhost:5173/admin
+   Backend health: http://localhost:4000/api/health
+   Tailscale:      https://kali.tailb4ec64.ts.net/
+
+Database setup
+   cd /home/evans/Projects/midnight/backend
+   npm run migrate
+   npm run seed
+
+Start Tailscale Funnel for production preview
+   sudo tailscale funnel --bg 4173
+
+Check Tailscale Funnel
+   tailscale funnel status
+
+Stop Tailscale Funnel
+   sudo tailscale funnel --https=443 off
