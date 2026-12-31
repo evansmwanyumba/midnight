@@ -24,8 +24,9 @@ app.use(cors({
       .filter(Boolean) || [];
     const isConfigured = configuredOrigins.includes(origin);
     const isTailscaleFunnel = /^https:\/\/([a-z0-9-]+\.)*[a-z0-9-]+\.ts\.net$/.test(origin);
+    const isVercel = /^https:\/\/([a-z0-9-]+\.)*[a-z0-9-]+\.vercel\.app$/.test(origin);
 
-    callback(null, isConfigured || isTailscaleFunnel);
+    callback(null, isConfigured || isTailscaleFunnel || isVercel);
   },
   credentials: true,
 }));

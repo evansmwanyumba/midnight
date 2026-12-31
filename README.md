@@ -146,6 +146,17 @@ Use the managed database's external or internal connection string as `DATABASE_U
 - Output directory: `dist`
 - Set `VITE_API_BASE_URL` to the Render backend URL.
 
+An [`vercel.json`](frontend/vercel.json) is included to route the `/admin` path to the
+single-page app entry point.
+
+### Render blueprint
+
+A [`render.yaml`](render.yaml) blueprint is included to create the managed PostgreSQL
+database and backend web service. In the Render dashboard, choose **Blueprint** and
+select this repository. Set `FRONTEND_ORIGIN` to the Vercel frontend URL (or a comma-
+separated list of approved origins). Deploying the blueprint runs migrations and
+seeding before the backend starts.
+
 ## External assets required
 
 The supplied celebration MP4 is included at `frontend/public/videos/fireworks.mp4` and `frontend/public/videos/fireworks-mobile.mp4`.
